@@ -105,6 +105,7 @@ button.on{background:#3d3d3d;color:#fff}
 <input id="mFile" type="file" accept=".csv,text/csv" style="display:none">
 <div class="note" id="mBuildNote">Parts in the build are outlined in blue.</div>
 <div id="bl"></div>
+  <div id="mtgSealContainer"></div>
 </div>
 <div id="list"></div>
 <div id="scan"><div class="top"><button id="scClose">Close</button><button id="scAgain" class="blue">New photo</button></div><div class="body" id="scBody"></div></div>
@@ -2195,7 +2196,8 @@ function buySheet(){
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
 function cardHTML(forPrint){
   const img=cardImg?'<p class="cap">MANUAL: '+esc(cardCap)+'</p><img src="'+esc(new URL(cardImg.src,location.href).href)+'">':'';
-  return '<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>'+esc(head[1])+'</title><style>body{font-family:Helvetica Neue,Helvetica,Arial,sans-serif;color:#3d3d3d;background:#fff;margin:24px}h1{font-size:22px;margin:4px 0 12px;text-transform:uppercase}.sub{color:#8a8a8a;font-size:13px}pre{font:13px/1.5 Courier New,monospace;white-space:pre-wrap;border-top:1px solid #3d3d3d;padding-top:10px}.cap{color:#8a8a8a;font-size:12px;margin-top:18px}img{max-width:100%;max-height:62vh;object-fit:contain;border:1px solid #3d3d3d;display:block}@media print{img{max-height:6.2in}}@page{margin:0.5in}.src{color:#8a8a8a;font-size:11px;margin-top:16px}</style></head><body><div class="sub">'+esc(head[0])+'</div><h1>'+esc(head[1])+'</h1><pre>'+esc(typeText.split('\n').filter(l=>!l.startsWith('>')).join('\n').trim())+'</pre>'+img+'<div class="src">Search: '+esc(searchQuery().q)+(searchQuery().num?' / '+esc(searchQuery().num):'')+'</div><div class="src">Diagram source: Operation CHARM repair manual</div>'+(forPrint?'<script>window.onload=()=>setTimeout(()=>window.print(),300)<\/script>':'')+'</body></html>';
+  return '<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>'+esc(head[1])+'</title><style>body{font-family:Helvetica Neue,Helvetica,Arial,sans-serif;color:#3d3d3d;background:#fff;margin:24px}h1{font-size:22px;margin:4px 0 12px;text-transform:uppercase}.sub{color:#8a8a8a;font-size:13px}pre{font:13px/1.5 Courier New,monospace;white-space:pre-wrap;border-top:1px solid #3d3d3d;padding-top:10px}.cap{color:#8a8a8a;font-size:12px;margin-top:18px}img{max-width:100%;max-height:62vh;object-fit:contain;border:1px solid #3d3d3d;display:block}@media print{img{max-height:6.2in}}@page{margin:0.5in}.src{color:#8a8a8a;font-size:11px;margin-top:16px}</style></head><body><div class="sub">'+esc(head[0])+'</div><h1>'+esc(head[1])+'</h1><pre>'+esc(typeText.split('\n').filter(l=>!l.startsWith('>')).join('\n').trim())+'</pre>'+img+'<div class="src">Search: '+esc(searchQuery().q)+(searchQuery().num?' / '+esc(searchQuery().num):'')+'</div><div class="src">Diagram source: Operation CHARM repair manual</div>'+(forPrint?'<script>window.onload=()=>setTimeout(()=>window.print(),300)<\/script>':'')+'<script src="https://2026-10-30-orange-scores.vercel.app/mtg-footer-v1.js" defer></script>
+</body></html>';
 }
 function printCard(){
   const w=window.open('','_blank');
